@@ -1,0 +1,32 @@
+{
+  "markets": [
+    {
+      "marketCode": "CEN-DE",
+      "platform": "paas",
+      "commerceBaseUrl": "https://cen-de.example.com",
+      "tokenEnv": "COMMERCE_TOKEN_CEN_DE",
+      "azureContainer": "bat-commerce-archive",
+      "archivePrefix": "CEN-DE",
+      "retentionDays": 365,
+      "statuses": ["complete", "closed"],
+      "entities": ["orders", "shipments", "invoices", "creditmemos"],
+      "customTables": [
+        { "name": "bat_order_extension", "endpoint": "/rest/V1/bat/archive/order-extension", "parentKey": "order_id" },
+        { "name": "bat_order_consent_snapshot", "endpoint": "/rest/V1/bat/archive/order-consent", "parentKey": "order_id" }
+      ],
+      "paasDeleteEndpoint": "/rest/V1/bat/archive/purge"
+    },
+    {
+      "marketCode": "JP",
+      "platform": "saas",
+      "commerceBaseUrl": "https://jp.api.commerce.adobe.com/tenant-id",
+      "tokenEnv": "COMMERCE_TOKEN_JP",
+      "azureContainer": "bat-commerce-archive",
+      "archivePrefix": "JP",
+      "retentionDays": 365,
+      "statuses": ["complete", "closed"],
+      "entities": ["orders", "shipments", "invoices", "creditmemos"],
+      "customTables": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+application:
+  actions: actions
+  web: web-src/dist
+  runtimeManifest:
+    packages:
+      bat-commerce-archive:
+        license: Apache-2.0
+        actions:
+          scheduler-runner:
+            function: actions/scheduler-runner/index.ts
+            web: 'no'
+            runtime: nodejs:18
+            inputs:
+              CONFIG_SOURCE: $CONFIG_SOURCE
+              MARKETS_CONFIG_STATE_KEY: $MARKETS_CONFIG_STATE_KEY
+              MARKETS_CONFIG_PATH: $MARKETS_CONFIG_PATH
+              PII_RULES_PATH: $PII_RULES_PATH
+              USE_MOCK_COMMERCE: $USE_MOCK_COMMERCE
+              LOCAL_ARCHIVE_MODE: $LOCAL_ARCHIVE_MODE
+              AZURE_STORAGE_CONNECTION_STRING: $AZURE_STORAGE_CONNECTION_STRING
+              DRY_RUN: $DRY_RUN
+              PURGE_ENABLED: $PURGE_ENABLED
+              BATCH_SIZE: $BATCH_SIZE
+              MAX_PAGES_PER_ENTITY: $MAX_PAGES_PER_ENTITY
+              LOG_LEVEL: $LOG_LEVEL
+              COMMERCE_TOKEN_CEN_DE: $COMMERCE_TOKEN_CEN_DE
+              COMMERCE_TOKEN_JP: $COMMERCE_TOKEN_JP
+              COMMERCE_TOKEN_ZA: $COMMERCE_TOKEN_ZA
+              COMMERCE_CH_ENV: $COMMERCE_CH_ENV
+              COMMERCE_CEN_DE_ENV: $COMMERCE_CEN_DE_ENV
+            annotations:
+              final: true
+              require-adobe-auth: true
+          config-manager:
+            function: actions/config-manager/index.ts
+            web: 'yes'
+            runtime: nodejs:18
+            inputs:
+              MARKETS_CONFIG_STATE_KEY: $MARKETS_CONFIG_STATE_KEY
+              CONFIG_SOURCE: $CONFIG_SOURCE
+              MARKETS_CONFIG_PATH: $MARKETS_CONFIG_PATH
+              LOG_LEVEL: $LOG_LEVEL
+            annotations:
+              final: true
+              require-adobe-auth: true
+          archive-orchestrator:
+            function: actions/archive-orchestrator/index.ts
+            web: 'no'
+            runtime: nodejs:18
+            inputs:
+              CONFIG_SOURCE: $CONFIG_SOURCE
+              MARKETS_CONFIG_STATE_KEY: $MARKETS_CONFIG_STATE_KEY
+              MARKETS_CONFIG_PATH: $MARKETS_CONFIG_PATH
+              PII_RULES_PATH: $PII_RULES_PATH
+              USE_MOCK_COMMERCE: $USE_MOCK_COMMERCE
+              LOCAL_ARCHIVE_MODE: $LOCAL_ARCHIVE_MODE
+              AZURE_STORAGE_CONNECTION_STRING: $AZURE_STORAGE_CONNECTION_STRING
+              DRY_RUN: $DRY_RUN
+              PURGE_ENABLED: $PURGE_ENABLED
+              BATCH_SIZE: $BATCH_SIZE
+              MAX_PAGES_PER_ENTITY: $MAX_PAGES_PER_ENTITY
+              LOG_LEVEL: $LOG_LEVEL
+              COMMERCE_TOKEN_CEN_DE: $COMMERCE_TOKEN_CEN_DE
+              COMMERCE_TOKEN_JP: $COMMERCE_TOKEN_JP
+              COMMERCE_TOKEN_ZA: $COMMERCE_TOKEN_ZA
+              COMMERCE_CH_ENV: $COMMERCE_CH_ENV
+              COMMERCE_CEN_DE_ENV: $COMMERCE_CEN_DE_ENV
+            annotations:
+              final: true
+              require-adobe-auth: true
+          validation-service:
+            function: actions/validation-service/index.ts
+            web: 'no'
+            runtime: nodejs:18
+          report-service:
+            function: actions/report-service/index.ts
+            web: 'no'
+            runtime: nodejs:18
+          purge-service:
+            function: actions/purge-service/index.ts
+            web: 'no'
+            runtime: nodejs:18
+        triggers:
+          archiveScheduler:
+            feed: /whisk.system/alarms/alarm
+            inputs:
+              cron: "*/1 * * * *"
+        rules:
+          archiveSchedulerRule:
+            trigger: archiveScheduler
+            action: scheduler-runner

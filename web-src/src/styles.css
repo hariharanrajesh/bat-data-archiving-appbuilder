@@ -1,0 +1,157 @@
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#fafbfd;
+  color:#172033;
+}
+
+main{
+  padding:28px;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  margin-bottom:20px;
+}
+
+h1{
+  margin:0 0 8px;
+  font-size:32px;
+  font-weight:600;
+  letter-spacing:-0.5px;
+  color:#172033;
+}
+
+p{
+  color:#667085;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  align-items:start;
+}
+
+.card{
+  background:#ffffff;
+  border:1px solid #eef1f6;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(16,24,40,.06);
+  padding:22px;
+  transition:all .2s ease;
+}
+
+.card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(16,24,40,.08);
+}
+
+.subCard{
+  background:#fcfcfe;
+  border:1px solid #e5e9f2;
+  border-radius:14px;
+  padding:14px;
+  margin:14px 0;
+}
+
+label{
+  display:block;
+  font-weight:700;
+  margin:12px 0 4px;
+  color:#172033;
+}
+
+input,
+select{
+  width:100%;
+  box-sizing:border-box;
+  border:1px solid #d6dce8;
+  border-radius:10px;
+  padding:10px;
+  margin-top:6px;
+  background:#ffffff;
+  color:#172033;
+}
+
+input:focus,
+select:focus{
+  outline:none;
+  border-color:#5a2d82;
+  box-shadow:0 0 0 3px rgba(90,45,130,.15);
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:10px 14px;
+  background:#f0eef6;
+  color:#172033;
+  cursor:pointer;
+  font-weight:700;
+  margin-right:8px;
+  transition:all .2s ease;
+}
+
+button:hover{
+  background:#e6e1ef;
+  transform:translateY(-1px);
+}
+
+button.primary{
+  background:#5a2d82;
+  color:#ffffff;
+}
+
+button.primary:hover{
+  background:#6b3a99;
+}
+
+.actions{
+  white-space:nowrap;
+}
+
+.message{
+  background:#eaf7ef;
+  border:1px solid #b9e4c5;
+  color:#125a28;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:16px;
+}
+
+.market{
+  display:grid;
+  grid-template-columns:1fr 80px 1fr auto;
+  gap:10px;
+  align-items:center;
+  background:#ffffff;
+  border:1px solid #e5e9f2;
+  border-radius:12px;
+  padding:10px;
+  margin-bottom:10px;
+}
+
+pre{
+  background:#111827;
+  color:#e5edff;
+  padding:14px;
+  border-radius:12px;
+  overflow:auto;
+  font-size:12px;
+}
+
+@media(max-width:900px){
+  .grid,
+  header{
+    display:block;
+  }
+
+  .actions{
+    margin-top:14px;
+    white-space:normal;
+  }
+}

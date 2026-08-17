@@ -1,0 +1,119 @@
+{
+  "archiveRunId": "CEN-DE-2026-07-24T09-15-14-108Z",
+  "marketCode": "CEN-DE",
+  "platform": "paas",
+  "dryRun": false,
+  "startedAt": "2026-07-24T09:15:14.106Z",
+  "completedAt": "2026-07-24T09:15:14.329Z",
+  "status": "SUCCESS",
+  "summary": {
+    "sourceRecords": 6,
+    "archivedRecords": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "entities": [
+    {
+      "entity": "orders",
+      "sourceCount": 1,
+      "archiveCount": 1,
+      "validation": {
+        "entity": "orders",
+        "sourceCount": 1,
+        "archiveCount": 1,
+        "checksum": "5fbfb8f48d53bda37eaa5c64ff4ba685b5ec1a35d7fd7ceba82a0270180cad45",
+        "status": "PASS"
+      },
+      "upload": {
+        "uploaded": true,
+        "localFile": "/mnt/c/Users/333734/Downloads/bat-data-archiving-appbuilder/archive-output/CEN-DE/orders/2026-07-24/orders_CEN-DE-2026-07-24T09-15-14-108Z.csv"
+      }
+    },
+    {
+      "entity": "shipments",
+      "sourceCount": 1,
+      "archiveCount": 1,
+      "validation": {
+        "entity": "shipments",
+        "sourceCount": 1,
+        "archiveCount": 1,
+        "checksum": "3dcc335199b54fc2d814c0b734cdd2ff346d8560af52594ac4df684e764effdf",
+        "status": "PASS"
+      },
+      "upload": {
+        "uploaded": true,
+        "localFile": "/mnt/c/Users/333734/Downloads/bat-data-archiving-appbuilder/archive-output/CEN-DE/shipments/2026-07-24/shipments_CEN-DE-2026-07-24T09-15-14-108Z.csv"
+      }
+    },
+    {
+      "entity": "invoices",
+      "sourceCount": 1,
+      "archiveCount": 1,
+      "validation": {
+        "entity": "invoices",
+        "sourceCount": 1,
+        "archiveCount": 1,
+        "checksum": "b00426883d52343bc93d79dd9cb5e46c3a86a1b780da26958284e3dbadc8e7c2",
+        "status": "PASS"
+      },
+      "upload": {
+        "uploaded": true,
+        "localFile": "/mnt/c/Users/333734/Downloads/bat-data-archiving-appbuilder/archive-output/CEN-DE/invoices/2026-07-24/invoices_CEN-DE-2026-07-24T09-15-14-108Z.csv"
+      }
+    },
+    {
+      "entity": "creditmemos",
+      "sourceCount": 1,
+      "archiveCount": 1,
+      "validation": {
+        "entity": "creditmemos",
+        "sourceCount": 1,
+        "archiveCount": 1,
+        "checksum": "e505dd5b61636a8e9b1039a54ac57f81c14a69c8e1f764600c2a84291aa192cb",
+        "status": "PASS"
+      },
+      "upload": {
+        "uploaded": true,
+        "localFile": "/mnt/c/Users/333734/Downloads/bat-data-archiving-appbuilder/archive-output/CEN-DE/creditmemos/2026-07-24/creditmemos_CEN-DE-2026-07-24T09-15-14-108Z.csv"
+      }
+    }
+  ],
+  "customTables": [
+    {
+      "entity": "bat_order_extension",
+      "sourceCount": 1,
+      "archiveCount": 1,
+      "validation": {
+        "entity": "bat_order_extension",
+        "sourceCount": 1,
+        "archiveCount": 1,
+        "checksum": "ae54c4f71c6e960436b30b38e366bdb1479649b6ba85884a2aa932cf6d912df4",
+        "status": "PASS"
+      },
+      "upload": {
+        "uploaded": true,
+        "localFile": "/mnt/c/Users/333734/Downloads/bat-data-archiving-appbuilder/archive-output/CEN-DE/bat_order_extension/2026-07-24/bat_order_extension_CEN-DE-2026-07-24T09-15-14-108Z.csv"
+      }
+    },
+    {
+      "entity": "bat_order_identity",
+      "sourceCount": 1,
+      "archiveCount": 1,
+      "validation": {
+        "entity": "bat_order_identity",
+        "sourceCount": 1,
+        "archiveCount": 1,
+        "checksum": "97649b566b16bb0f298e4db357320f9f091de1065128aacca18021a616bd61a6",
+        "status": "PASS"
+      },
+      "upload": {
+        "uploaded": true,
+        "localFile": "/mnt/c/Users/333734/Downloads/bat-data-archiving-appbuilder/archive-output/CEN-DE/bat_order_identity/2026-07-24/bat_order_identity_CEN-DE-2026-07-24T09-15-14-108Z.csv"
+      }
+    }
+  ],
+  "purge": {
+    "status": "skipped",
+    "reason": "purge_disabled"
+  }
+}

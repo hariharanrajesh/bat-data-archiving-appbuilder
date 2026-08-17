@@ -1,0 +1,66 @@
+{
+  "markets": [
+    {
+      "marketCode": "CEN-DE",
+      "platform": "paas",
+      "commerceBaseUrl": "https://bat.de",
+      "tokenEnv": "COMMERCE_TOKEN_CEN_DE",
+      "azureContainer": "batCenDE-commerce-archive",
+      "archivePrefix": "CEN-DE",
+      "retentionDays": 365,
+      "statuses": [
+        "complete",
+        "closed"
+      ],
+      "entities": [
+        "orders",
+        "shipments",
+        "invoices",
+        "creditmemos"
+      ],
+      "customTables": [
+        {
+          "name": "bat_order_extension",
+          "endpoint": "/rest/V1/bat/archive/order-extension",
+          "parentKey": "order_id"
+        },
+        {
+          "name": "bat_order_identity",
+          "endpoint": "/rest/V1/bat/archive/order-identity",
+          "parentKey": "order_id"
+        }
+      ],
+      "paasDeleteEndpoint": "/rest/V1/batcende/archive/purge",
+      "schedule": {
+      "enabled": true,
+      "frequency": "daily",
+      "time": "02:00",
+      "dayOfWeek": "Sunday",
+      "customCron": ""
+      }
+  },
+  {
+    "marketCode": "CH",
+    "platform": "paas",
+    "commerceBaseUrl": "https://www.bat.ch/v1",
+      "tokenEnv": "COMMERCE_CH_ENV",
+      "azureContainer": "bat-commerce-archive",
+      "archivePrefix": "BAT SWITZERLAND",
+      "retentionDays": 365,
+      "statuses": ["complete", "closed"],
+      "entities": ["orders", "shipments", "invoices", "creditmemos"],
+      "customTables": [
+        { "name": "bat_order_identity", "endpoint": "https://www.bat.de/V1/bat/archive/order-identity", "parentKey": "order_id" },
+        { "name": "bat_order_loyalty", "endpoint": "https://www.bat.ch/V1/bat/archive/order-loyalty", "parentKey": "order_loyalty_id" }
+      ],
+      "paasDeleteEndpoint": "https://www.bat.de/V1/bat/archive/purge/order",
+      "schedule": {
+      "enabled": false,
+      "frequency": "daily",
+      "time": "02:00",
+      "dayOfWeek": "Sunday",
+      "customCron": ""
+      }
+    }
+  ]
+}

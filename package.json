@@ -1,0 +1,30 @@
+{
+  "name": "bat-b2c-magento-appbuilder-archive-full-tsx",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "archive:local": "node local-runner.js",
+    "scheduler:local": "node -r ts-node/register actions/scheduler-runner/index.ts",
+    "config:test": "node -r ts-node/register actions/config-manager/index.ts --local",
+    "typecheck": "tsc --noEmit",
+    "build": "aio app build",
+    "run": "aio app run",
+    "deploy": "aio app deploy"
+  },
+  "dependencies": {
+    "@azure/storage-blob": "^12.25.0",
+    "@adobe/aio-lib-state": "^5.3.1",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "ts-loader": "^9.5.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.2",
+    "webpack": "^5.98.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

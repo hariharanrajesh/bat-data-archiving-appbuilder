@@ -1,0 +1,23 @@
+{
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "127.0.0.1",
+            "port": 30000,
+            "sshOptions": {
+                "port": 22
+            },
+            "driver": "MySQL",
+            "name": "PreLive CEN",
+            "group": "D2C",
+            "database": "a2xczxjj5z236_stg3",
+            "username": "a2xczxjj5z236_stg3",
+            "askForPassword": true
+        }
+    ]
+}

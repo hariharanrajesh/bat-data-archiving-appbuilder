@@ -1,0 +1,21 @@
+{
+  "mask": [
+    "customer_email",
+    "customer_firstname",
+    "customer_lastname",
+    "billing_address.firstname",
+    "billing_address.lastname",
+    "billing_address.telephone",
+    "billing_address.street",
+    "billing_address.postcode",
+    "billing_address.email"
+  ],
+  "tokenize": [
+    "customer_id",
+    "billing_address.customer_address_id"
+  ],
+  "drop": [
+    "payment.additional_information",
+    "payment.cc_last4"
+  ]
+}
